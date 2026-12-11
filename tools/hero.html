@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- The README hero: the three real screens set up in 3D. Rendered to assets/hero.webp by
+     tools/build_media.py, which steps window.setT(t) through one loop (t = 0..1). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Television hero</title>
+<style>
+  :root { --accent: #C34BAB; --accent-soft: rgba(195, 75, 171, .32); --ink: #f4eef3; --muted: #a595a3; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 600px; overflow: hidden; background: #000; }
+  body { font-family: Consolas, "Cascadia Mono", "Courier New", monospace; color: var(--ink); }
+
+  #stage { position: relative; width: 1200px; height: 600px; overflow: hidden;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 38%, rgba(195, 75, 171, .20), transparent 70%),
+      radial-gradient(ellipse 120% 80% at 50% 110%, rgba(60, 20, 70, .55), transparent 60%),
+      linear-gradient(#07040a, #000 70%); }
+
+  /* floor grid, laid flat and faded into the distance */
+  .floor { position: absolute; left: -400px; right: -400px; top: 404px; height: 520px;
+    transform: perspective(700px) rotateX(74deg); transform-origin: 50% 0;
+    background-image:
+      repeating-linear-gradient(to right, var(--accent-soft) 0 1px, transparent 1px 80px),
+      repeating-linear-gradient(to bottom, var(--accent-soft) 0 1px, transparent 1px 80px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 60%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 60%, transparent 100%);
+    opacity: .75; }
+
+  .row { position: absolute; inset: 0; perspective: 1700px; perspective-origin: 50% 42%; }
+  .rig { position: absolute; inset: 0; transform-style: preserve-3d; }
+
+  .set { position: absolute; top: 106px; transform-style: preserve-3d; text-align: center; }
+  #s1 { left: 8px;   width: 400px; }
+  #s2 { left: 390px; width: 420px; top: 92px; }
+  #s3 { left: 826px; width: 350px; top: 98px; }
+
+  /* flat panels */
+  .panel { border-radius: 12px; padding: 9px; background: linear-gradient(#26222b, #0f0d12);
+    border: 1px solid #3b3442;
+    box-shadow: 0 34px 60px rgba(0, 0, 0, .7), 0 0 46px rgba(195, 75, 171, .22), inset 0 1px 0 rgba(255, 255, 255, .08); }
+  .panel .screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 5px; background: #000; }
+  .panel .screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .panel .screen::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(118deg, rgba(255, 255, 255, .10), transparent 32%); }
+  .neck { width: 64px; height: 24px; margin: 0 auto; background: linear-gradient(#1c1920, #0c0a0f); }
+  .base { width: 170px; height: 9px; margin: 0 auto; border-radius: 5px 5px 2px 2px;
+    background: linear-gradient(#2c2731, #100e13); box-shadow: 0 10px 22px rgba(0, 0, 0, .8); }
+
+  /* the tube TV */
+  .tube { position: relative; border-radius: 26px 26px 20px 20px; padding: 18px 18px 0;
+    background: linear-gradient(160deg, #4a3f4d, #2a232d 45%, #18141b);
+    border: 1px solid #5b4f60;
+    box-shadow: 0 36px 64px rgba(0, 0, 0, .75), 0 0 54px rgba(195, 75, 171, .26), inset 0 2px 0 rgba(255, 255, 255, .10); }
+  .tube .glass { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #000;
+    border-radius: 30px / 26px; border: 9px solid #0b090d;
+    box-shadow: inset 0 0 0 2px #2c2630, 0 0 0 2px #100d13; }
+  .tube .glass img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.15) contrast(1.05); }
+  .tube .scan { position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .26) 0 1px, transparent 1px 3px); }
+  .tube .vig { position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, transparent 52%, rgba(0, 0, 0, .62) 100%),
+                linear-gradient(122deg, rgba(255, 255, 255, .17), transparent 30%); }
+  .tube .roll { position: absolute; left: 0; right: 0; height: 26%; top: 0;
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, .09) 50%, transparent);
+    transform: translateY(var(--roll, -120%)); }
+  .tube .deck { display: flex; align-items: center; gap: 12px; height: 50px; padding: 0 8px; }
+  .tube .grille { flex: 1; height: 20px; border-radius: 3px;
+    background: repeating-linear-gradient(to right, #0d0b10 0 3px, #3a3240 3px 5px); }
+  .tube .knob { width: 22px; height: 22px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #8a7d8f, #2b252f 70%); border: 1px solid #0c0a0f; }
+  .tube .led { width: 7px; height: 7px; border-radius: 50%; background: #ff3b3b;
+    box-shadow: 0 0 calc(4px + var(--pulse, 0) * 8px) #ff3b3b; }
+  .tube::before, .tube::after { content: ""; position: absolute; bottom: 100%; left: 50%; width: 3px; height: 82px;
+    background: linear-gradient(#cfc4d3, #5d5262); transform-origin: 50% 100%; border-radius: 2px; }
+  .tube::before { transform: translateX(-10px) rotate(-31deg); }
+  .tube::after  { transform: translateX(7px) rotate(27deg); }
+  .feet { display: flex; justify-content: space-between; padding: 0 34px; }
+  .feet i { width: 34px; height: 9px; background: #0c0a0f; border-radius: 0 0 4px 4px; box-shadow: 0 10px 20px rgba(0, 0, 0, .8); }
+
+  figcaption { margin-top: 22px; }
+  .no { display: inline-block; padding: 2px 8px; font-size: 13px; font-weight: 700; letter-spacing: .14em;
+    color: #0b0610; background: var(--accent); }
+  .nm { display: block; margin-top: 9px; font-size: 19px; font-weight: 700; letter-spacing: .09em; }
+  .sb { display: block; margin-top: 5px; font-size: 13.5px; color: var(--muted); letter-spacing: .02em; }
+
+  .strip { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font-size: 13px;
+    letter-spacing: .34em; color: #d9c9d6; }
+  .strip b { color: var(--accent); font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="floor"></div>
+  <div class="row">
+    <div class="rig" id="rig">
+
+      <figure class="set" id="s1">
+        <div class="panel"><div class="screen"><img src="../assets/local-iptv.png" alt=""></div></div>
+        <div class="neck"></div><div class="base"></div>
+        <figcaption><span class="no">01</span><span class="nm">WATCH EVERYTHING</span>
+          <span class="sb">Local IPTV &middot; 15,357 public channels</span></figcaption>
+      </figure>
+
+      <figure class="set" id="s2">
+        <div class="panel"><div class="screen"><img src="../assets/station-guide.png" alt=""></div></div>
+        <div class="neck"></div><div class="base"></div>
+        <figcaption><span class="no">02</span><span class="nm">RUN YOUR OWN STATION</span>
+          <span class="sb">Ringmast4r TV &middot; your library, 24/7</span></figcaption>
+      </figure>
+
+      <figure class="set" id="s3">
+        <div class="tube">
+          <div class="glass"><img src="../assets/crt-screen.png" alt="">
+            <div class="scan"></div><div class="roll"></div><div class="vig"></div></div>
+          <div class="deck"><div class="grille"></div><div class="led"></div><div class="knob"></div><div class="knob"></div></div>
+        </div>
+        <div class="feet"><i></i><i></i></div>
+        <figcaption><span class="no">03</span><span class="nm">PUT IT ON A REAL TUBE TV</span>
+          <span class="sb">CRT TV Field Station &middot; Raspberry Pi 3B</span></figcaption>
+      </figure>
+
+    </div>
+  </div>
+  <div class="strip">THREE WAYS TO MAKE <b>TELEVISION</b></div>
+</div>
+<script>
+  // One seamless loop. t runs 0..1; everything is a sine of 2*pi*t or a wrap of t.
+  var rig = document.getElementById('rig');
+  var sets = [document.getElementById('s1'), document.getElementById('s2'), document.getElementById('s3')];
+  var base = [26, 0, -26];          // each set turned toward the middle
+  var depth = [-60, 40, -60];
+  window.setT = function (t) {
+    var a = 2 * Math.PI * t;
+    rig.style.transform = 'rotateY(' + (3.2 * Math.sin(a)).toFixed(3) + 'deg) rotateX(' + (1.2 * Math.cos(a)).toFixed(3) + 'deg)';
+    for (var i = 0; i < 3; i++) {
+      var bob = 5 * Math.sin(a + i * 2.1);
+      sets[i].style.transform = 'translateY(' + bob.toFixed(2) + 'px) translateZ(' + depth[i] + 'px) rotateY(' + base[i] + 'deg)';
+    }
+    document.documentElement.style.setProperty('--roll', (-120 + 520 * t).toFixed(1) + '%');
+    document.documentElement.style.setProperty('--pulse', (0.5 + 0.5 * Math.sin(a * 2)).toFixed(3));
+  };
+  window.setT(0);
+  var imgs = [].slice.call(document.images), left = imgs.length;
+  function done() { if (--left <= 0) window.ready = true; }
+  imgs.forEach(function (im) { if (im.complete) done(); else { im.onload = done; im.onerror = done; } });
+</script>
+</body>
+</html>

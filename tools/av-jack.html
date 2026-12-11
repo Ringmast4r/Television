@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- The AV jack diagram for the hardware section. Rendered to assets/av-jack.png by
+     tools/build_media.py. A drawing, not a photo: it shows which contact carries what. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Raspberry Pi AV jack</title>
+<style>
+  :root { --accent: #C34BAB; --ink: #f4eef3; --muted: #a595a3; --line: #3b3442; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 470px; background: #000; }
+  body { font-family: Consolas, "Cascadia Mono", "Courier New", monospace; color: var(--ink); }
+  #stage { position: relative; width: 1200px; height: 470px; padding: 30px 40px;
+    background: radial-gradient(ellipse 80% 70% at 30% 0%, rgba(195, 75, 171, .16), transparent 70%), linear-gradient(#0b070d, #020103); }
+
+  h2 { font-size: 15px; letter-spacing: .2em; font-weight: 700; color: var(--accent); }
+  h2 span { color: var(--ink); }
+  .sub { margin-top: 6px; font-size: 14px; color: var(--muted); }
+
+  .top { display: grid; grid-template-columns: 690px 1fr; gap: 40px; }
+  .box { border: 1px solid var(--line); background: rgba(255, 255, 255, .025); padding: 22px 24px 20px; }
+
+  /* a plug: metal segments with black insulating bands between them */
+  .plug { display: flex; align-items: center; margin-top: 26px; height: 74px; }
+  .seg { height: 34px; background: linear-gradient(#f7f3f7, #b7adb9 45%, #7d737f 55%, #d8d0da); }
+  .seg.tip { border-radius: 17px 5px 5px 17px; }
+  .band { width: 9px; height: 34px; background: #0a080b; }
+  .seg.video { background: linear-gradient(#ffd3f5, #e07bcb 45%, #a73a92 55%, #f0a8e2); box-shadow: 0 0 22px rgba(195, 75, 171, .75); }
+  .collar { width: 22px; height: 46px; background: linear-gradient(#5a5060, #2a242d); border-radius: 3px; }
+  .body { height: 66px; flex: 1; border-radius: 6px 14px 14px 6px; background: linear-gradient(#3a333d, #17131a);
+    border: 1px solid #4a414f; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; letter-spacing: .16em; color: var(--muted); }
+
+  .labels { display: flex; margin-top: 10px; }
+  .lab { text-align: center; font-size: 12.5px; line-height: 1.35; }
+  .lab b { display: block; font-size: 12px; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+  .lab i { font-style: normal; display: block; font-size: 15px; font-weight: 700; margin-top: 3px; }
+  .lab.v i { color: var(--accent); font-size: 17px; }
+  .gap { width: 9px; }
+
+  .verdict { margin-top: 16px; font-size: 15px; font-weight: 700; }
+  .verdict.no { color: #ff6b6b; }
+
+  /* RCA plugs */
+  .bottom { margin-top: 26px; }
+  .rows { margin-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .rca { display: flex; align-items: center; gap: 16px; border: 1px solid var(--line); padding: 16px 18px;
+    background: rgba(255, 255, 255, .025); }
+  .rca.is-video { border-color: var(--accent); box-shadow: 0 0 26px rgba(195, 75, 171, .28); }
+  .jack { display: flex; align-items: center; flex: none; }
+  .jack .grip { width: 74px; height: 40px; border-radius: 8px 4px 4px 8px; border: 1px solid rgba(0, 0, 0, .5); }
+  .jack .ring { width: 26px; height: 32px; background: linear-gradient(#f7f3f7, #9d939f 50%, #d8d0da); border-radius: 2px; }
+  .jack .pin { width: 20px; height: 10px; background: linear-gradient(#f7f3f7, #9d939f); border-radius: 0 5px 5px 0; }
+  .red .grip    { background: linear-gradient(#ff6b6b, #c62828); }
+  .yellow .grip { background: linear-gradient(#fff176, #f9a825); }
+  .white .grip  { background: linear-gradient(#ffffff, #cfcfcf); }
+  .rca .txt { font-size: 13px; line-height: 1.4; color: var(--muted); }
+  .rca .txt b { display: block; font-size: 12px; letter-spacing: .14em; color: var(--ink); }
+  .rca .txt i { font-style: normal; display: block; font-size: 18px; font-weight: 700; color: var(--ink); margin: 2px 0 3px; }
+  .rca.is-video .txt i { color: var(--accent); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="top">
+
+    <div class="box">
+      <h2>THE PI'S JACK <span>HAS FOUR CONTACTS</span></h2>
+      <div class="sub">It looks like a headphone jack. The fourth contact is the picture.</div>
+      <div class="plug">
+        <div class="seg tip" style="width:86px"></div><div class="band"></div>
+        <div class="seg" style="width:96px"></div><div class="band"></div>
+        <div class="seg" style="width:96px"></div><div class="band"></div>
+        <div class="seg video" style="width:150px"></div>
+        <div class="collar"></div><div class="body">4-POLE PLUG</div>
+      </div>
+      <div class="labels">
+        <div class="lab" style="width:86px"><b>TIP</b><i>Left audio</i></div><div class="gap"></div>
+        <div class="lab" style="width:96px"><b>RING 1</b><i>Right audio</i></div><div class="gap"></div>
+        <div class="lab" style="width:96px"><b>RING 2</b><i>Ground</i></div><div class="gap"></div>
+        <div class="lab v" style="width:150px"><b>SLEEVE</b><i>VIDEO</i></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>A PLAIN AUX CABLE <span>HAS THREE</span></h2>
+      <div class="sub">Left, right, ground. Nowhere for the picture to go.</div>
+      <div class="plug">
+        <div class="seg tip" style="width:70px"></div><div class="band"></div>
+        <div class="seg" style="width:60px"></div><div class="band"></div>
+        <div class="seg" style="width:110px"></div>
+        <div class="collar"></div><div class="body">3-POLE</div>
+      </div>
+      <div class="verdict no">Sound only. No picture.</div>
+    </div>
+
+  </div>
+
+  <div class="bottom">
+    <h2>OUR CAMCORDER CABLE <span>ON A RASPBERRY PI: THE COLOURS DO NOT MATCH</span></h2>
+    <div class="rows">
+      <div class="rca red is-video">
+        <div class="jack"><div class="grip"></div><div class="ring"></div><div class="pin"></div></div>
+        <div class="txt"><b>RED PLUG</b><i>VIDEO</i>Goes in the TV's yellow Video socket</div>
+      </div>
+      <div class="rca yellow">
+        <div class="jack"><div class="grip"></div><div class="ring"></div><div class="pin"></div></div>
+        <div class="txt"><b>YELLOW PLUG</b><i>Sound</i>Goes in one of the TV's audio sockets</div>
+      </div>
+      <div class="rca white">
+        <div class="jack"><div class="grip"></div><div class="ring"></div><div class="pin"></div></div>
+        <div class="txt"><b>WHITE PLUG</b><i>Sound</i>Goes in the other audio socket</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>window.ready = true;</script>
+</body>
+</html>

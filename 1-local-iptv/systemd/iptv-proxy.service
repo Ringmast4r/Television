@@ -1,0 +1,12 @@
+[Unit]
+Description=Local IPTV HLS CORS proxy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/iptv-proxy/proxy.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
